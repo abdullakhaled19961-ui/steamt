@@ -14,7 +14,7 @@ jobs:
           gradle-version: current
       - name: Build
         run: |
-          unzip -q "$(ls *.zip | head -n1)" -d src
+          unzip -q "$(find . -name '*.zip' | head -n1)" -d src
           cd "$(dirname "$(find src -name 'settings.gradle*' | head -n1)")"
           if [ -f .env.example ] && [ ! -f .env ]; then cp .env.example .env; fi
           sed -i '/signingConfig = signingConfigs.getByName("debugConfig")/d' app/build.gradle.kts
